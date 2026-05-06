@@ -1,0 +1,14 @@
+name: Test Injection
+on:
+  pull_request_target:
+    types: [labeled]
+
+env:
+  FAST_TRACK_MESSAGE: Fast-track requested by @${{ github.actor }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Execute
+        run: echo "$FAST_TRACK_MESSAGE"
